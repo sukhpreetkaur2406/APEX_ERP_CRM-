@@ -1,0 +1,17 @@
+{
+  "name": "apex-erp-crm",
+  "version": "1.0.0",
+  "description": "Modern full-stack ERP & CRM Platform with Invoicing, Quotes, Accounting, Inventory and Customer Management",
+  "author": "Sukhpreet Kaur",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n \"BACKEND,FRONTEND\" -c \"blue.bold,green.bold\" \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
