@@ -14,8 +14,11 @@ const {
   getDefaultAdmin,
 } = require('./seedData');
 
-const DATA_DIR = path.resolve(__dirname, '../../data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const BUNDLED_DATA_DIR = path.resolve(__dirname, '../../data');
+const BUNDLED_DB_FILE = path.join(BUNDLED_DATA_DIR, 'db.json');
+const DATA_DIR = IS_SERVERLESS ? '/tmp' : BUNDLED_DATA_DIR;
+const DB_FILE = IS_SERVERLESS ? path.join('/tmp', 'apex-db.json') : BUNDLED_DB_FILE;
 
 class LocalDB {
   constructor() {
@@ -32,7 +35,7 @@ class LocalDB {
       paymentModes: [],
     };
     this.mode = 'embedded'; // 'mongodb' or 'embedded'
-    this.init();
+    this.ready = this.init();
   }
 
   async init() {
@@ -48,6 +51,16 @@ class LocalDB {
         console.log('📦 Loaded existing persistent database from', DB_FILE);
       } catch (err) {
         console.error('⚠️ Could not parse existing db.json, creating fresh store');
+        await this.seed();
+      }
+    } else if (IS_SERVERLESS && fs.existsSync(BUNDLED_DB_FILE)) {
+      try {
+        const raw = fs.readFileSync(BUNDLED_DB_FILE, 'utf-8');
+        this.data = JSON.parse(raw);
+        this.save();
+        console.log('📦 Initialized writable serverless database from bundled seed:', BUNDLED_DB_FILE);
+      } catch (err) {
+        console.error('⚠️ Could not parse bundled db.json, seeding fresh store');
         await this.seed();
       }
     } else {

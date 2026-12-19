@@ -43,9 +43,15 @@ const login = async (req, res) => {
   const safeAdmin = { ...admin };
   delete safeAdmin.password;
 
-  res.cookie('token', token, {
-    maxAge: 7 * 24 * 60 * 60 * 1000,
+  const cookieOptions = {
     httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL),
+  };
+
+  res.cookie('token', token, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
   return res.json({
@@ -59,7 +65,11 @@ const login = async (req, res) => {
 };
 
 const logout = async (req, res) => {
-  res.clearCookie('token');
+  res.clearCookie('token', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL),
+  });
   return res.json({
     success: true,
     message: 'Logged out successfully.',
