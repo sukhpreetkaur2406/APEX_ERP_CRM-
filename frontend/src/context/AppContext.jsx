@@ -19,22 +19,33 @@ export function AppProvider({ children }) {
     quote_prefix: 'QT-2026-',
   });
 
+  const [profile, setProfile] = useState({
+    name: 'Sukhpreet Kaur',
+    surname: '',
+    email: 'demo@apexglobal.io',
+    role: 'Demo Workspace Admin',
+    photo: '',
+  });
+
   const [isNavMenuClose, setIsNavMenuClose] = useState(false);
 
   const fetchSettings = async () => {
     try {
-      const res = await request.listSettings();
-      if (res.success && Array.isArray(res.result)) {
+      const [setRes, profRes] = await Promise.all([request.listSettings(), request.getProfile()]);
+      if (setRes.success && Array.isArray(setRes.result)) {
         const mapped = {};
-        res.result.forEach((item) => {
+        setRes.result.forEach((item) => {
           if (item.settingKey) {
             mapped[item.settingKey] = item.settingValue;
           }
         });
         setSettings((prev) => ({ ...prev, ...mapped }));
       }
+      if (profRes.success && profRes.result) {
+        setProfile(profRes.result);
+      }
     } catch (e) {
-      console.warn('Could not fetch remote settings, using defaults');
+      console.warn('Using default demo settings');
     }
   };
 
@@ -42,7 +53,12 @@ export function AppProvider({ children }) {
     fetchSettings();
   }, []);
 
-  const moneyFormatter = ({ amount = 0, currency_code }) => {
+  const resetDemoData = async () => {
+    await request.resetDemo();
+    await fetchSettings();
+  };
+
+  const moneyFormatter = ({ amount = 0 }) => {
     const symbol = settings.currency_symbol || '$';
     const num = Number(amount) || 0;
     const formattedNum = num.toLocaleString('en-US', {
@@ -69,9 +85,12 @@ export function AppProvider({ children }) {
       value={{
         settings,
         setSettings,
+        profile,
+        setProfile,
         moneyFormatter,
         moneyFormatSettings,
         refreshSettings: fetchSettings,
+        resetDemoData,
         isNavMenuClose,
         toggleNavMenu,
       }}
@@ -91,15 +110,19 @@ export function useMoney() {
 }
 
 export function useLanguage() {
-  // Human readable translations mapping
   const dict = {
     dashboard: 'Dashboard',
     customers: 'Customers',
+    leads: 'Leads',
+    sales: 'Sales & Orders',
     invoices: 'Invoices',
     quote: 'Quotes',
     payments: 'Payments',
-    products: 'Products & Services',
+    products: 'Products',
+    inventory: 'Inventory',
+    employees: 'Employees / HR',
     expenses: 'Expenses',
+    reports: 'Reports',
     taxes: 'Taxes',
     payments_mode: 'Payment Modes',
     settings: 'Settings',
@@ -117,4 +140,3 @@ export function useLanguage() {
 
   return (key) => dict[key] || key;
 }
-

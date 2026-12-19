@@ -1,12 +1,13 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ConfigProvider } from 'antd';
-import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppProvider } from './context/AppContext';
 import AppLayout from './components/Layout/AppLayout';
 
 import Dashboard from './pages/Dashboard';
 import CustomerList from './pages/Customers/CustomerList';
+import LeadsList from './pages/Leads/LeadsList';
+import SalesList from './pages/Sales/SalesList';
 import InvoiceList from './pages/Invoices/InvoiceList';
 import InvoiceForm from './pages/Invoices/InvoiceForm';
 import InvoiceDetail from './pages/Invoices/InvoiceDetail';
@@ -15,31 +16,15 @@ import QuoteForm from './pages/Quotes/QuoteForm';
 import QuoteDetail from './pages/Quotes/QuoteDetail';
 import PaymentList from './pages/Payments/PaymentList';
 import ProductList from './pages/Products/ProductList';
+import InventoryList from './pages/Inventory/InventoryList';
+import EmployeeList from './pages/Employees/EmployeeList';
 import ExpenseList from './pages/Expenses/ExpenseList';
+import ReportsPage from './pages/Reports/ReportsPage';
 import TaxList from './pages/Taxes/TaxList';
 import PaymentModeList from './pages/PaymentModes/PaymentModeList';
 import SettingsPage from './pages/Settings/SettingsPage';
 import About from './pages/About';
-import Login from './pages/Login';
 import NotFound from './pages/NotFound';
-
-function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        Loading Apex ERP...
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
-}
 
 export default function App() {
   return (
@@ -53,64 +38,56 @@ export default function App() {
         },
       }}
     >
-      <AuthProvider>
-        <AppProvider>
-          <BrowserRouter>
-            <Routes>
-              {/* Public Route */}
-              <Route path="/login" element={<Login />} />
+      <AppProvider>
+        <BrowserRouter>
+          <Routes>
+            {/* Opens directly to the main dashboard without authentication */}
+            <Route path="/" element={<AppLayout />}>
+              <Route index element={<Dashboard />} />
 
-              {/* Protected App Routes */}
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <AppLayout />
-                  </ProtectedRoute>
-                }
-              >
-                <Route index element={<Dashboard />} />
-                
-                {/* Customers */}
-                <Route path="customer" element={<CustomerList />} />
+              {/* Redirect legacy auth URLs cleanly to dashboard */}
+              <Route path="login" element={<Navigate to="/" replace />} />
+              <Route path="signup" element={<Navigate to="/" replace />} />
 
-                {/* Invoices */}
-                <Route path="invoice" element={<InvoiceList />} />
-                <Route path="invoice/create" element={<InvoiceForm />} />
-                <Route path="invoice/update/:id" element={<InvoiceForm />} />
-                <Route path="invoice/read/:id" element={<InvoiceDetail />} />
+              {/* CRM */}
+              <Route path="customer" element={<CustomerList />} />
+              <Route path="leads" element={<LeadsList />} />
 
-                {/* Quotes */}
-                <Route path="quote" element={<QuoteList />} />
-                <Route path="quote/create" element={<QuoteForm />} />
-                <Route path="quote/update/:id" element={<QuoteForm />} />
-                <Route path="quote/read/:id" element={<QuoteDetail />} />
+              {/* Sales & Billing */}
+              <Route path="sales" element={<SalesList />} />
+              <Route path="invoice" element={<InvoiceList />} />
+              <Route path="invoice/create" element={<InvoiceForm />} />
+              <Route path="invoice/update/:id" element={<InvoiceForm />} />
+              <Route path="invoice/read/:id" element={<InvoiceDetail />} />
 
-                {/* Payments */}
-                <Route path="payment" element={<PaymentList />} />
+              <Route path="quote" element={<QuoteList />} />
+              <Route path="quote/create" element={<QuoteForm />} />
+              <Route path="quote/update/:id" element={<QuoteForm />} />
+              <Route path="quote/read/:id" element={<QuoteDetail />} />
 
-                {/* Products & Services */}
-                <Route path="product" element={<ProductList />} />
+              <Route path="payment" element={<PaymentList />} />
 
-                {/* Expenses */}
-                <Route path="expense" element={<ExpenseList />} />
+              {/* Catalog, Inventory & HR */}
+              <Route path="product" element={<ProductList />} />
+              <Route path="inventory" element={<InventoryList />} />
+              <Route path="employees" element={<EmployeeList />} />
 
-                {/* Taxes & Payment Modes */}
-                <Route path="taxes" element={<TaxList />} />
-                <Route path="payment-mode" element={<PaymentModeList />} />
+              {/* Finance & Reports */}
+              <Route path="expense" element={<ExpenseList />} />
+              <Route path="reports" element={<ReportsPage />} />
 
-                {/* Settings & About */}
-                <Route path="settings" element={<SettingsPage />} />
-                <Route path="about" element={<About />} />
+              {/* Configuration */}
+              <Route path="taxes" element={<TaxList />} />
+              <Route path="payment-mode" element={<PaymentModeList />} />
+              <Route path="settings" element={<SettingsPage />} />
+              <Route path="about" element={<About />} />
 
-                {/* Fallback */}
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </AppProvider>
-      </AuthProvider>
+              {/* Fallback */}
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AppProvider>
     </ConfigProvider>
   );
 }
-

@@ -41,7 +41,7 @@ export default function ProductList() {
   const openCreateModal = () => {
     setEditingItem(null);
     form.resetFields();
-    form.setFieldsValue({ price: 100, taxRate: 10, category: 'Services' });
+    form.setFieldsValue({ price: 100, taxRate: 10, stock: 20, reorderLevel: 10, category: 'Services' });
     setIsModalOpen(true);
   };
 
@@ -119,6 +119,18 @@ export default function ProductList() {
       key: 'price',
       align: 'right',
       render: (p) => <span style={{ fontWeight: 700, color: '#0f172a' }}>{moneyFormatter({ amount: p })}</span>,
+    },
+    {
+      title: 'Stock',
+      dataIndex: 'stock',
+      key: 'stock',
+      align: 'center',
+      render: (stock, rec) => {
+        const val = Number(stock) || 0;
+        const reorder = Number(rec.reorderLevel) || 0;
+        const color = val <= 0 ? 'error' : val <= reorder ? 'warning' : 'success';
+        return <Tag color={color}>{val} units</Tag>;
+      },
     },
     {
       title: 'Tax Rate',
@@ -225,6 +237,19 @@ export default function ProductList() {
             <Col span={12}>
               <Form.Item name="taxRate" label="Tax Rate (%)">
                 <InputNumber min={0} max={100} style={{ width: '100%' }} />
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Item name="stock" label="Current Stock">
+                <InputNumber min={0} style={{ width: '100%' }} />
+              </Form.Item>
+            </Col>
+            <Col span={12}>
+              <Form.Item name="reorderLevel" label="Reorder Alert Level">
+                <InputNumber min={0} style={{ width: '100%' }} />
               </Form.Item>
             </Col>
           </Row>

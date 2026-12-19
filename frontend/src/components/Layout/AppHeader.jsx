@@ -1,32 +1,41 @@
 import React from 'react';
-import { Layout, Button, Dropdown, Avatar, Space, Tag, message } from 'antd';
+import { Layout, Button, Dropdown, Avatar, Tag, Modal, message } from 'antd';
 import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   PlusOutlined,
   UserOutlined,
-  LogoutOutlined,
   SettingOutlined,
   FileAddOutlined,
   UserAddOutlined,
   CreditCardOutlined,
   ThunderboltOutlined,
+  FunnelPlotOutlined,
+  ShoppingCartOutlined,
+  ReloadOutlined,
+  BarChartOutlined,
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
 import { useAppContext } from '../../context/AppContext';
 
 const { Header } = Layout;
 
 export default function AppHeader() {
-  const { user, logout } = useAuth();
-  const { isNavMenuClose, toggleNavMenu } = useAppContext();
+  const { profile, isNavMenuClose, toggleNavMenu, resetDemoData } = useAppContext();
   const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await logout();
-    message.success('Logged out successfully.');
-    navigate('/login');
+  const handleResetDemo = () => {
+    Modal.confirm({
+      title: 'Reset Demo Workspace?',
+      content: 'This will restore all sample customers, leads, orders, invoices, inventory, and employees to their default state.',
+      okText: 'Reset Demo Data',
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        await resetDemoData();
+        message.success('Demo data restored to defaults.');
+        window.location.reload();
+      },
+    });
   };
 
   const quickActionItems = [
@@ -41,6 +50,18 @@ export default function AppHeader() {
       icon: <ThunderboltOutlined style={{ color: '#0ea5e9' }} />,
       label: 'New Quote',
       onClick: () => navigate('/quote/create'),
+    },
+    {
+      key: 'new-order',
+      icon: <ShoppingCartOutlined style={{ color: '#f59e0b' }} />,
+      label: 'New Sales Order',
+      onClick: () => navigate('/sales?action=create'),
+    },
+    {
+      key: 'new-lead',
+      icon: <FunnelPlotOutlined style={{ color: '#ec4899' }} />,
+      label: 'Add Lead',
+      onClick: () => navigate('/leads?action=create'),
     },
     {
       key: 'new-customer',
@@ -63,39 +84,50 @@ export default function AppHeader() {
       label: (
         <div style={{ padding: '4px 0' }}>
           <div style={{ fontWeight: 600, color: '#1e293b' }}>
-            {user?.name || 'Administrator'} {user?.surname || ''}
+            {profile?.name || 'Demo Admin'}
           </div>
-          <div style={{ fontSize: '12px', color: '#64748b' }}>{user?.email || 'admin@admin.com'}</div>
+          <div style={{ fontSize: '12px', color: '#64748b' }}>
+            {profile?.email || 'demo@apexglobal.io'}
+          </div>
         </div>
       ),
     },
     { type: 'divider' },
     {
-      key: 'profile',
+      key: 'reports',
+      icon: <BarChartOutlined />,
+      label: 'Reports & Analytics',
+      onClick: () => navigate('/reports'),
+    },
+    {
+      key: 'settings',
       icon: <SettingOutlined />,
-      label: 'Account & Settings',
+      label: 'Workspace Settings',
       onClick: () => navigate('/settings'),
     },
     {
-      key: 'logout',
-      icon: <LogoutOutlined />,
+      key: 'reset',
+      icon: <ReloadOutlined />,
       danger: true,
-      label: 'Logout',
-      onClick: handleLogout,
+      label: 'Reset Demo Data',
+      onClick: handleResetDemo,
     },
   ];
 
   return (
     <Header className="app-header">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <Button
           type="text"
           icon={isNavMenuClose ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           onClick={toggleNavMenu}
           style={{ fontSize: '18px', width: 40, height: 40 }}
         />
-        <Tag color="indigo" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 600 }}>
-          Apex ERP CRM v1.0
+        <Tag color="geekblue" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 600 }}>
+          Apex ERP CRM
+        </Tag>
+        <Tag color="green" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 600 }}>
+          Live Demo
         </Tag>
       </div>
 
@@ -119,14 +151,13 @@ export default function AppHeader() {
             <Avatar
               style={{ backgroundColor: '#6366f1' }}
               icon={<UserOutlined />}
-              src={user?.photo}
             />
             <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
               <span style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a' }}>
-                {user?.name || 'Apex Admin'}
+                {profile?.name || 'Demo Admin'}
               </span>
-              <span style={{ fontSize: '11px', color: '#64748b', textTransform: 'capitalize' }}>
-                {user?.role || 'Owner'}
+              <span style={{ fontSize: '11px', color: '#64748b' }}>
+                {profile?.role || 'Live Demo'}
               </span>
             </div>
           </div>
@@ -135,4 +166,3 @@ export default function AppHeader() {
     </Header>
   );
 }
-

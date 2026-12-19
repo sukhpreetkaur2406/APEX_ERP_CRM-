@@ -4,6 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   DashboardOutlined,
   CustomerServiceOutlined,
+  FunnelPlotOutlined,
+  ShoppingCartOutlined,
   ContainerOutlined,
   FileSyncOutlined,
   CreditCardOutlined,
@@ -12,6 +14,9 @@ import {
   SettingOutlined,
   MenuOutlined,
   AppstoreOutlined,
+  InboxOutlined,
+  TeamOutlined,
+  BarChartOutlined,
   AccountBookOutlined,
   InfoCircleOutlined,
 } from '@ant-design/icons';
@@ -21,10 +26,9 @@ const { Sider } = Layout;
 
 export default function Sidebar() {
   const location = useLocation();
-  const { isNavMenuClose, toggleNavMenu } = useAppContext();
+  const { isNavMenuClose } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Active key calculation
   const getActiveKey = () => {
     const path = location.pathname;
     if (path === '/') return 'dashboard';
@@ -44,6 +48,16 @@ export default function Sidebar() {
       label: <Link to="/customer">Customers</Link>,
     },
     {
+      key: 'leads',
+      icon: <FunnelPlotOutlined style={{ fontSize: '18px' }} />,
+      label: <Link to="/leads">Leads</Link>,
+    },
+    {
+      key: 'sales',
+      icon: <ShoppingCartOutlined style={{ fontSize: '18px' }} />,
+      label: <Link to="/sales">Sales & Orders</Link>,
+    },
+    {
       key: 'invoice',
       icon: <ContainerOutlined style={{ fontSize: '18px' }} />,
       label: <Link to="/invoice">Invoices</Link>,
@@ -61,12 +75,27 @@ export default function Sidebar() {
     {
       key: 'product',
       icon: <AppstoreOutlined style={{ fontSize: '18px' }} />,
-      label: <Link to="/product">Catalog & Services</Link>,
+      label: <Link to="/product">Products</Link>,
+    },
+    {
+      key: 'inventory',
+      icon: <InboxOutlined style={{ fontSize: '18px' }} />,
+      label: <Link to="/inventory">Inventory</Link>,
+    },
+    {
+      key: 'employees',
+      icon: <TeamOutlined style={{ fontSize: '18px' }} />,
+      label: <Link to="/employees">Employees / HR</Link>,
     },
     {
       key: 'expense',
       icon: <AccountBookOutlined style={{ fontSize: '18px' }} />,
       label: <Link to="/expense">Expenses</Link>,
+    },
+    {
+      key: 'reports',
+      icon: <BarChartOutlined style={{ fontSize: '18px' }} />,
+      label: <Link to="/reports">Reports</Link>,
     },
     {
       type: 'divider',
@@ -94,20 +123,21 @@ export default function Sidebar() {
   ];
 
   const brandLogo = (
-    <div className="app-logo">
-      <div className="logo-icon">A</div>
-      {!isNavMenuClose && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span className="logo-text">ApexERP</span>
-          <span className="logo-badge">Pro</span>
-        </div>
-      )}
-    </div>
+    <Link to="/" style={{ textDecoration: 'none' }}>
+      <div className="app-logo">
+        <div className="logo-icon">A</div>
+        {!isNavMenuClose && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span className="logo-text">ApexERP</span>
+            <span className="logo-badge">Demo</span>
+          </div>
+        )}
+      </div>
+    </Link>
   );
 
   return (
     <>
-      {/* Desktop Sider */}
       <Sider
         collapsible
         collapsed={isNavMenuClose}
@@ -129,11 +159,10 @@ export default function Sidebar() {
           mode="inline"
           selectedKeys={[getActiveKey()]}
           items={menuItems}
-          style={{ borderRight: 0, paddingTop: '12px' }}
+          style={{ borderRight: 0, paddingTop: '12px', paddingBottom: '24px' }}
         />
       </Sider>
 
-      {/* Mobile Drawer Trigger & Drawer */}
       <div className="mobile-trigger" style={{ display: 'none' }}>
         <Button
           type="text"
@@ -145,7 +174,7 @@ export default function Sidebar() {
           placement="left"
           onClose={() => setMobileOpen(false)}
           open={mobileOpen}
-          bodyStyle={{ padding: 0 }}
+          styles={{ body: { padding: 0 } }}
           width={250}
         >
           {brandLogo}
@@ -161,4 +190,3 @@ export default function Sidebar() {
     </>
   );
 }
-

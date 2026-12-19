@@ -1,6 +1,6 @@
 import React from 'react';
-import { Card, Descriptions, Tag, Row, Col, Divider } from 'antd';
-import { CheckCircleFilled, CodeOutlined, DatabaseOutlined, RocketOutlined } from '@ant-design/icons';
+import { Descriptions, Row, Col, Divider } from 'antd';
+import { CheckCircleFilled } from '@ant-design/icons';
 
 export default function About() {
   return (
@@ -28,7 +28,7 @@ export default function About() {
               Apex ERP CRM Platform
             </h2>
             <p style={{ color: '#64748b', fontSize: 14, margin: '4px 0 0' }}>
-              Academic Minor Project — Next-Generation Enterprise Resource Planning & Customer Relationship Management
+              Interactive Portfolio & Academic Minor Project — Live Frontend Demo Edition
             </p>
           </div>
         </div>
@@ -36,71 +36,53 @@ export default function About() {
         <Divider />
 
         <Descriptions title="Project Specifications" bordered column={{ xs: 1, sm: 2 }}>
-          <Descriptions.Item label="Project Title">Apex ERP CRM</Descriptions.Item>
+          <Descriptions.Item label="Project Title">Apex ERP CRM (Live Demo)</Descriptions.Item>
           <Descriptions.Item label="Developer / Author">Sukhpreet Kaur</Descriptions.Item>
-          <Descriptions.Item label="System Version">1.0.0 (Enhanced Edition)</Descriptions.Item>
+          <Descriptions.Item label="System Version">2.0.0 (Live Demo Edition)</Descriptions.Item>
           <Descriptions.Item label="Frontend Stack">React 18, Vite, Ant Design 5, Recharts</Descriptions.Item>
-          <Descriptions.Item label="Backend Stack">Node.js, Express, JWT, Bcrypt, RESTful APIs</Descriptions.Item>
-          <Descriptions.Item label="Database Engine">Smart Dual-Mode (MongoDB + Zero-Config Embedded Local Store)</Descriptions.Item>
+          <Descriptions.Item label="Data Persistence">Browser localStorage (Zero API Keys Required)</Descriptions.Item>
+          <Descriptions.Item label="Hosting">Single-Project Vercel Deployment</Descriptions.Item>
         </Descriptions>
       </div>
 
       <div className="whiteBox shadow pad25">
         <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16, color: '#0f172a' }}>
-          Key Architectural Enhancements Over Traditional ERPs
+          Included Modules & Demo Capabilities
         </h3>
 
         <Row gutter={[16, 16]}>
-          <Col xs={24} md={12}>
-            <div style={{ display: 'flex', gap: 12 }}>
-              <CheckCircleFilled style={{ color: '#10b981', fontSize: 20, marginTop: 2 }} />
-              <div>
-                <strong style={{ color: '#1e293b' }}>Zero-Config Dual-Mode Database:</strong>
-                <p style={{ color: '#64748b', fontSize: 13, margin: '2px 0 0' }}>
-                  Runs instantly out of the box with embedded persistent JSON storage, or switches to MongoDB Atlas with a single .env configuration.
-                </p>
+          {[
+            {
+              title: 'Instant Access Without Login',
+              desc: 'Opens directly to the Executive Dashboard with realistic sample data and zero credential prompts.',
+            },
+            {
+              title: 'CRM Customers & Leads Pipeline',
+              desc: 'Manage customers with 360° billing drawers, track sales leads by stage, and convert leads in 1 click.',
+            },
+            {
+              title: 'Sales, Inventory & HR Modules',
+              desc: 'Create sales orders that auto-deduct warehouse stock, audit movement logs, and manage employees.',
+            },
+            {
+              title: 'Invoicing, Quotes & Reports',
+              desc: 'Convert quotes to invoices, record payments with auto-balance sync, and export CSV financial reports.',
+            },
+          ].map((item) => (
+            <Col xs={24} md={12} key={item.title}>
+              <div style={{ display: 'flex', gap: 12 }}>
+                <CheckCircleFilled style={{ color: '#10b981', fontSize: 20, marginTop: 2 }} />
+                <div>
+                  <strong style={{ color: '#1e293b' }}>{item.title}:</strong>
+                  <p style={{ color: '#64748b', fontSize: 13, margin: '2px 0 0' }}>
+                    {item.desc}
+                  </p>
+                </div>
               </div>
-            </div>
-          </Col>
-
-          <Col xs={24} md={12}>
-            <div style={{ display: 'flex', gap: 12 }}>
-              <CheckCircleFilled style={{ color: '#10b981', fontSize: 20, marginTop: 2 }} />
-              <div>
-                <strong style={{ color: '#1e293b' }}>Interactive Financial Telemetry:</strong>
-                <p style={{ color: '#64748b', fontSize: 13, margin: '2px 0 0' }}>
-                  Real-time area charts tracking Invoiced Revenue, Collections, and Operating Expenses with month-by-month cash flow analysis.
-                </p>
-              </div>
-            </div>
-          </Col>
-
-          <Col xs={24} md={12}>
-            <div style={{ display: 'flex', gap: 12 }}>
-              <CheckCircleFilled style={{ color: '#10b981', fontSize: 20, marginTop: 2 }} />
-              <div>
-                <strong style={{ color: '#1e293b' }}>1-Click Quote-to-Invoice Conversion:</strong>
-                <p style={{ color: '#64748b', fontSize: 13, margin: '2px 0 0' }}>
-                  Accepted estimates seamlessly convert to active invoices with all line items, tax computations, and customer associations preserved.
-                </p>
-              </div>
-            </div>
-          </Col>
-
-          <Col xs={24} md={12}>
-            <div style={{ display: 'flex', gap: 12 }}>
-              <CheckCircleFilled style={{ color: '#10b981', fontSize: 20, marginTop: 2 }} />
-              <div>
-                <strong style={{ color: '#1e293b' }}>Real-Time Balance Recalculation:</strong>
-                <p style={{ color: '#64748b', fontSize: 13, margin: '2px 0 0' }}>
-                  Recording payments automatically updates unpaid invoice balances and shifts status from Unpaid &rarr; Partially Paid &rarr; Paid.
-                </p>
-              </div>
-            </div>
-          </Col>
+            </Col>
+          ))}
         </Row>
       </div>
     </div>
   );
 }
-

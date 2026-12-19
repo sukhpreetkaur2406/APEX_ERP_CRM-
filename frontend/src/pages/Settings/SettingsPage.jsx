@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { Tabs, Form, Input, InputNumber, Button, Select, Row, Col, message, Card } from 'antd';
-import { SaveOutlined, SettingOutlined, DollarOutlined, LockOutlined, UserOutlined } from '@ant-design/icons';
+import { Tabs, Form, Input, Button, Select, Row, Col, Alert, Modal, Space, message } from 'antd';
+import {
+  SaveOutlined,
+  SettingOutlined,
+  DollarOutlined,
+  UserOutlined,
+  DatabaseOutlined,
+  ReloadOutlined,
+  DownloadOutlined,
+} from '@ant-design/icons';
 import { request } from '../../api/axiosClient';
 import { useAppContext } from '../../context/AppContext';
-import { useAuth } from '../../context/AuthContext';
 
 export default function SettingsPage() {
-  const { settings, setSettings, refreshSettings } = useAppContext();
-  const { user, updateProfile } = useAuth();
+  const { settings, setSettings, profile, setProfile, refreshSettings, resetDemoData } = useAppContext();
   const [companyForm] = Form.useForm();
   const [financeForm] = Form.useForm();
   const [profileForm] = Form.useForm();
-  const [passwordForm] = Form.useForm();
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -27,16 +32,15 @@ export default function SettingsPage() {
       currency_position: settings.currency_position || 'before',
       invoice_prefix: settings.invoice_prefix || 'INV-2026-',
       quote_prefix: settings.quote_prefix || 'QT-2026-',
-      tax_rate: settings.tax_rate || 10,
     });
-    if (user) {
+    if (profile) {
       profileForm.setFieldsValue({
-        name: user.name,
-        surname: user.surname,
-        email: user.email,
+        name: profile.name,
+        email: profile.email,
+        role: profile.role,
       });
     }
-  }, [settings, user]);
+  }, [settings, profile]);
 
   const handleSaveCompany = async () => {
     try {
@@ -44,7 +48,7 @@ export default function SettingsPage() {
       setLoading(true);
       const res = await request.updateSettings(values);
       if (res.success) {
-        message.success('Company settings saved successfully!');
+        message.success('Company settings saved!');
         setSettings((prev) => ({ ...prev, ...values }));
         refreshSettings();
       }
@@ -78,8 +82,8 @@ export default function SettingsPage() {
       setLoading(true);
       const res = await request.updateProfile(values);
       if (res.success) {
-        message.success('Admin profile updated!');
-        updateProfile(res.result);
+        message.success('Workspace profile updated!');
+        setProfile(res.result);
       }
     } catch (e) {
       message.error('Failed to update profile');
@@ -88,20 +92,29 @@ export default function SettingsPage() {
     }
   };
 
-  const handleChangePassword = async () => {
-    try {
-      const values = await passwordForm.validateFields();
-      setLoading(true);
-      const res = await request.updatePassword(values);
-      if (res.success) {
-        message.success(res.message || 'Password changed successfully!');
-        passwordForm.resetFields();
-      }
-    } catch (e) {
-      message.error(e.message || 'Error updating password');
-    } finally {
-      setLoading(false);
-    }
+  const handleExportJson = () => {
+    const data = request.exportDemo();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'apex-erp-crm-demo-data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    message.success('Exported current demo dataset to JSON.');
+  };
+
+  const handleReset = () => {
+    Modal.confirm({
+      title: 'Reset All Demo Data?',
+      content: 'This replaces any edits stored in localStorage with the original realistic sample records.',
+      okText: 'Reset Now',
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        await resetDemoData();
+        message.success('Demo data reset to defaults!');
+      },
+    });
   };
 
   const tabItems = [
@@ -194,48 +207,68 @@ export default function SettingsPage() {
       ),
     },
     {
-      key: 'security',
+      key: 'profile',
       label: (
         <span>
-          <LockOutlined /> Admin Profile & Security
+          <UserOutlined /> Workspace Profile
         </span>
       ),
       children: (
         <div style={{ maxWidth: 700 }}>
-          <h4 style={{ fontSize: 16, marginBottom: 16 }}>Profile Information</h4>
+          <Alert
+            type="info"
+            showIcon
+            message="Live Demo Mode Active"
+            description="Authentication is disabled so visitors can explore all modules directly without signing in."
+            style={{ marginBottom: 20 }}
+          />
           <Form form={profileForm} layout="vertical">
+            <Form.Item name="name" label="Display Name" rules={[{ required: true }]}>
+              <Input />
+            </Form.Item>
             <Row gutter={16}>
               <Col span={12}>
-                <Form.Item name="name" label="First Name" rules={[{ required: true }]}>
+                <Form.Item name="email" label="Contact Email">
                   <Input />
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item name="surname" label="Last Name">
+                <Form.Item name="role" label="Role Label">
                   <Input />
                 </Form.Item>
               </Col>
             </Row>
-            <Form.Item name="email" label="Admin Login Email" rules={[{ required: true, type: 'email' }]}>
-              <Input />
-            </Form.Item>
-            <Button type="primary" icon={<SaveOutlined />} onClick={handleSaveProfile} loading={loading} style={{ backgroundColor: '#4f46e5', marginBottom: 30 }}>
-              Update Profile
+            <Button type="primary" icon={<SaveOutlined />} onClick={handleSaveProfile} loading={loading} style={{ backgroundColor: '#4f46e5' }}>
+              Save Profile
             </Button>
           </Form>
-
-          <h4 style={{ fontSize: 16, marginBottom: 16, paddingTop: 16, borderTop: '1px solid #f1f5f9' }}>Change Password</h4>
-          <Form form={passwordForm} layout="vertical">
-            <Form.Item name="currentPassword" label="Current Password" rules={[{ required: true }]}>
-              <Input.Password placeholder="Default: admin123" />
-            </Form.Item>
-            <Form.Item name="newPassword" label="New Password (min 6 characters)" rules={[{ required: true, min: 6 }]}>
-              <Input.Password />
-            </Form.Item>
-            <Button type="primary" icon={<SaveOutlined />} onClick={handleChangePassword} loading={loading} style={{ backgroundColor: '#10b981' }}>
-              Change Password
+        </div>
+      ),
+    },
+    {
+      key: 'demo-data',
+      label: (
+        <span>
+          <DatabaseOutlined /> Demo Data
+        </span>
+      ),
+      children: (
+        <div style={{ maxWidth: 700 }}>
+          <Alert
+            type="success"
+            showIcon
+            message="Browser localStorage Persistence"
+            description="All records you add, edit, or delete are stored in your browser's localStorage and remain saved across page refreshes."
+            style={{ marginBottom: 20 }}
+          />
+          <Space wrap>
+            <Button icon={<DownloadOutlined />} onClick={handleExportJson}>
+              Export Demo Data (JSON)
             </Button>
-          </Form>
+            <Button danger icon={<ReloadOutlined />} onClick={handleReset}>
+              Reset Demo Data to Defaults
+            </Button>
+          </Space>
         </div>
       ),
     },
@@ -248,7 +281,7 @@ export default function SettingsPage() {
           System Settings & Preferences
         </h2>
         <p style={{ color: '#64748b', fontSize: '13px', margin: '4px 0 0 0' }}>
-          Customize company identity, currency formatting, prefixes, and administrator access.
+          Customize company identity, currency formatting, workspace profile, and local demo data.
         </p>
       </div>
 
@@ -258,4 +291,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
