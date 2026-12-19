@@ -147,3 +147,4 @@ npm run dev
 - `GET/POST /api/tax/list`, `/create`, `/delete/:id`
 - `GET/POST /api/payment-mode/list`, `/create`, `/delete/:id`
 - `GET/PATCH /api/setting/listAll`, `/updateManySetting`
+

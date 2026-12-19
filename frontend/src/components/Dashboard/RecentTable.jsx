@@ -117,3 +117,4 @@ export default function RecentTable({ entity, dataSource = [], isLoading = false
     />
   );
 }
+

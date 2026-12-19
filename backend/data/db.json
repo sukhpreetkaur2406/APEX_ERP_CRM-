@@ -9,14 +9,16 @@
       "role": "owner",
       "enabled": true,
       "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
-      "createdAt": "2026-11-02T13:38:11.732Z"
+      "createdAt": "2026-11-02T13:38:11.732Z",
+      "updatedAt": "2026-11-02T14:03:10.411Z"
     }
   ],
   "settings": [
     {
       "settingCategory": "company_settings",
       "settingKey": "company_name",
-      "settingValue": "Apex Global Enterprises"
+      "settingValue": "742 Innovation Way, Suite 400, San Francisco, CA 94107",
+      "updatedAt": "2026-11-02T14:02:39.642Z"
     },
     {
       "settingCategory": "company_settings",
@@ -75,6 +77,21 @@
     }
   ],
   "clients": [
+    {
+      "id": "cli-934179",
+      "name": "Sukhpreet kaur",
+      "company": "rsm",
+      "email": "sukhpreetkaur2406@gmail.com",
+      "phone": "+919311567991",
+      "address": "A 60 hari nagar",
+      "city": "New delhi",
+      "country": "India",
+      "taxId": "",
+      "status": "active",
+      "_id": "cli-934179",
+      "createdAt": "2026-11-03T08:18:54.179Z",
+      "updatedAt": "2026-11-03T08:18:54.179Z"
+    },
     {
       "id": "cli-1",
       "name": "Acme Corporation",
@@ -212,6 +229,142 @@
   ],
   "invoices": [
     {
+      "id": "inv-532518",
+      "number": "INV-2026-010",
+      "client": "cli-934179",
+      "clientName": "Sukhpreet kaur",
+      "date": "2026-11-03",
+      "dueDate": "2026-12-03",
+      "currency": "USD",
+      "taxRate": 10,
+      "subtotal": 4800,
+      "taxTotal": 480,
+      "discount": 0,
+      "total": 5280,
+      "paid": 5280,
+      "balance": 0,
+      "status": "paid",
+      "notes": "Thank you for partnering with Apex Solutions.",
+      "terms": "Payment due within 30 days of invoice date.",
+      "items": [
+        {
+          "id": "1",
+          "name": "Full-Stack Custom Web Application",
+          "description": "End-to-end modern React & Node.js application engineering and testing",
+          "quantity": 1,
+          "price": 4800,
+          "total": 4800
+        }
+      ],
+      "_id": "inv-532518",
+      "createdAt": "2026-11-03T08:28:52.518Z",
+      "updatedAt": "2026-11-03T08:29:19.804Z"
+    },
+    {
+      "id": "inv-096513",
+      "number": "INV-2026-009",
+      "client": "cli-1",
+      "clientName": "Acme Corporation",
+      "date": "2026-11-03",
+      "dueDate": "2026-12-03",
+      "currency": "USD",
+      "taxRate": 10,
+      "subtotal": 4800,
+      "taxTotal": 480,
+      "discount": 0,
+      "total": 5280,
+      "paid": 0,
+      "balance": 5280,
+      "status": "draft",
+      "notes": "Thank you for partnering with Apex Solutions.",
+      "terms": "Payment due within 30 days of invoice date.",
+      "items": [
+        {
+          "id": "1",
+          "name": "Full-Stack Custom Web Application",
+          "description": "End-to-end modern React & Node.js application engineering and testing",
+          "quantity": 1,
+          "price": 4800,
+          "total": 4800
+        }
+      ],
+      "_id": "inv-096513",
+      "createdAt": "2026-11-03T08:21:36.513Z",
+      "updatedAt": "2026-11-03T08:21:36.513Z"
+    },
+    {
+      "id": "inv-979484",
+      "number": "INV-2026-008",
+      "client": "cli-934179",
+      "clientName": "Sukhpreet kaur",
+      "date": "2026-11-03",
+      "dueDate": "2026-12-03",
+      "currency": "USD",
+      "taxRate": 10,
+      "subtotal": 3000,
+      "taxTotal": 300,
+      "discount": 0,
+      "total": 3300,
+      "paid": 3300,
+      "balance": 0,
+      "status": "paid",
+      "notes": "Thank you for partnering with Apex Solutions.",
+      "terms": "Payment due within 30 days of invoice date.",
+      "items": [
+        {
+          "id": "1",
+          "name": "UI/UX Interactive System Design",
+          "description": "Figma component library, user journeys, responsive screens and design system",
+          "quantity": 1,
+          "price": 1800,
+          "total": 1800
+        },
+        {
+          "id": "item-1793693946961",
+          "name": "Monthly Dedicated Maintenance Retainer",
+          "description": "24/7 uptime monitoring, security patching, and up to 15 hours priority maintenance",
+          "quantity": 1,
+          "price": 1200,
+          "total": 1200
+        }
+      ],
+      "_id": "inv-979484",
+      "createdAt": "2026-11-03T08:19:39.485Z",
+      "updatedAt": "2026-11-03T08:20:45.143Z"
+    },
+    {
+      "id": "inv-324446",
+      "number": "21",
+      "client": "cli-2",
+      "clientName": "Nova Dynamics Ltd",
+      "date": "2026-11-01",
+      "dueDate": "2026-12-02",
+      "currency": "USD",
+      "taxRate": 10,
+      "subtotal": 16415,
+      "taxTotal": 1641.5,
+      "discount": 0,
+      "total": 18056.5,
+      "paid": 0,
+      "balance": 18056.5,
+      "status": "paid",
+      "notes": "Thank you for partnering with Apex Solutions.",
+      "terms": "Payment due within 30 days of invoice date.",
+      "items": [
+        {
+          "id": "1",
+          "name": "API & Microservices Architecture Integration",
+          "description": "REST / GraphQL API pipelines, automated webhooks and secure endpoints",
+          "quantity": 7,
+          "price": 2345,
+          "total": 16415
+        }
+      ],
+      "_id": "inv-324446",
+      "createdAt": "2026-11-02T13:48:44.446Z",
+      "updatedAt": "2026-11-02T13:48:44.446Z"
+    },
+    {
       "id": "inv-1",
       "number": "INV-2026-001",
       "client": "cli-1",
@@ -247,7 +400,7 @@
       "client": "cli-2",
       "clientName": "Nova Dynamics Ltd",
       "date": "2026-10-12",
-      "dueDate": "2026-11-12",
+      "dueDate": "2026-10-12",
       "currency": "USD",
       "taxRate": 10,
       "subtotal": 6600,
@@ -277,7 +430,8 @@
           "total": 1800
         }
       ],
-      "createdAt": "2026-10-12T11:00:00.000Z"
+      "createdAt": "2026-10-12T11:00:00.000Z",
+      "updatedAt": "2026-11-03T08:22:18.548Z"
     },
     {
       "id": "inv-3",
@@ -555,6 +709,38 @@
     }
   ],
   "payments": [
+    {
+      "id": "pay-559802",
+      "number": "PAY-2026-005",
+      "invoice": "inv-532518",
+      "invoiceNumber": "INV-2026-010",
+      "client": "cli-934179",
+      "clientName": "Sukhpreet kaur",
+      "amount": 5280,
+      "paymentMode": "Bank Transfer (ACH / Wire)",
+      "date": "2026-11-03",
+      "reference": "",
+      "notes": "",
+      "_id": "pay-559802",
+      "createdAt": "2026-11-03T08:29:19.802Z",
+      "updatedAt": "2026-11-03T08:29:19.803Z"
+    },
+    {
+      "id": "pay-000534",
+      "number": "PAY-2026-004",
+      "invoice": "inv-979484",
+      "invoiceNumber": "INV-2026-008",
+      "client": "cli-934179",
+      "clientName": "Sukhpreet kaur",
+      "amount": 3300,
+      "paymentMode": "Bank Transfer (ACH / Wire)",
+      "date": "2026-11-03",
+      "reference": "",
+      "notes": "",
+      "_id": "pay-000534",
+      "createdAt": "2026-11-03T08:20:00.534Z",
+      "updatedAt": "2026-11-03T08:20:00.536Z"
+    },
     {
       "id": "pay-1",
       "number": "PAY-2026-001",

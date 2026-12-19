@@ -274,3 +274,4 @@ export default function QuoteDetail() {
     </div>
   );
 }
+

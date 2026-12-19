@@ -96,3 +96,4 @@ export default function SummaryCard({ title, tagColor = 'blue', data = 0, prefix
     </Col>
   );
 }
+

@@ -11,3 +11,4 @@ router.patch('/profile', isValidAuthToken, catchErrors(authController.updateProf
 router.patch('/password', isValidAuthToken, catchErrors(authController.updatePassword));
 
 module.exports = router;
+

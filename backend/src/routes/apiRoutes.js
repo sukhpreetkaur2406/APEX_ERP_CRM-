@@ -77,3 +77,4 @@ router.patch('/setting/updateManySetting', catchErrors(settingController.updateM
 router.patch('/setting/updateBySettingKey/:settingKey', catchErrors(settingController.updateBySettingKey));
 
 module.exports = router;
+

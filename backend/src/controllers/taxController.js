@@ -27,3 +27,4 @@ const remove = async (req, res) => {
 };
 
 module.exports = { list, create, delete: remove };
+

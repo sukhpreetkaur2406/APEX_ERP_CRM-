@@ -189,3 +189,4 @@ class LocalDB {
 const dbInstance = new LocalDB();
 
 module.exports = dbInstance;
+
